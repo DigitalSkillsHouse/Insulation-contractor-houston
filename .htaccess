@@ -1,0 +1,30 @@
+Options -Indexes
+DirectoryIndex index.html
+
+RewriteEngine On
+
+# ── 1. HTTP → HTTPS (uncomment after SSL certificate is active) ──────────────
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# ── 2. www → non-www ─────────────────────────────────────────────────────────
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+# ── 3. Old service page URLs → new -houston URLs (matches vercel.json) ────────
+RewriteRule ^spray-foam-insulation/?$ /spray-foam-insulation-houston [R=301,L]
+RewriteRule ^blown-in-insulation/?$ /blown-in-insulation-houston [R=301,L]
+RewriteRule ^injection-foam-insulation/?$ /injection-foam-insulation-houston [R=301,L]
+RewriteRule ^insulation-removal/?$ /insulation-removal-houston [R=301,L]
+RewriteRule ^attic-fan-installation/?$ /attic-fan-installation-houston [R=301,L]
+RewriteRule ^commercial-insulation/?$ /commercial-insulation-houston [R=301,L]
+RewriteRule ^insulation-cost-calculator/?$ /insulation-cost-calculator-houston [R=301,L]
+
+# ── 4. Clean URLs: serve /page.html when /page is requested ──────────────────
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+# ── 5. Block direct access to api/ and netlify/ source files ─────────────────
+RewriteRule ^(api|netlify)/ - [F,L]
