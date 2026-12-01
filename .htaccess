@@ -26,5 +26,9 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+?)/?$ $1.html [L]
 
-# ── 5. Block direct access to api/ and netlify/ source files ─────────────────
-RewriteRule ^(api|netlify)/ - [F,L]
+# ── 5. Block JS source files in api/ and netlify/; allow PHP endpoints ───────
+RewriteRule ^api/[^/]+\.js$ - [F,L]
+RewriteRule ^netlify/ - [F,L]
+# Block ich_config.php from direct download
+RewriteRule ^ich_config\.php$ - [F,L]
+RewriteRule ^ich_config\.example\.php$ - [F,L]

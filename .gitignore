@@ -7,3 +7,6 @@ node_modules
 
 # Local scripts & tools
 tools/
+
+# Server config — credentials, never commit
+ich_config.php
